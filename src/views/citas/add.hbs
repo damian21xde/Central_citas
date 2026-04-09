@@ -1,0 +1,110 @@
+<style>
+  body {
+    background: linear-gradient(135deg, #e8f4fd, #c3dff7);
+    min-height: 100vh;
+  }
+  .card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 102, 179, 0.15);
+  }
+  .card-header {
+    background: linear-gradient(135deg, #0066b3, #0099e6);
+    border-radius: 16px 16px 0 0 !important;
+    padding: 24px;
+  }
+  .card-header h3 {
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .card-body {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 32px;
+  }
+  .input-group-text {
+    background: #0066b3;
+    color: white;
+    border: none;
+    font-weight: 600;
+  }
+  .form-control, .form-select {
+    border: 1.5px solid #c3dff7;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: #0099e6;
+    box-shadow: 0 0 0 3px rgba(0, 153, 230, 0.15);
+  }
+  .btn-agendar {
+    background: linear-gradient(135deg, #0066b3, #0099e6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-agendar:hover {
+    background: linear-gradient(135deg, #004f8a, #007bbf);
+    color: white;
+    transform: translateY(-2px);
+  }
+  .btn-cancelar {
+    background: white;
+    color: #6c757d;
+    border: 2px solid #6c757d;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-cancelar:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+  }
+</style>
+
+<main class="mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-5 mx-auto">
+        <div class="card">
+          <div class="card-header text-center">
+            <h3 class="text-uppercase">Agendar Cita</h3>
+          </div>
+          <div class="card-body">
+            <form action="/citas/add" method="POST">
+              <input type="hidden" name="paciente_id" value="{{paciente.id}}">
+              <div class="input-group mt-2">
+                <label class="input-group-text">Paciente</label>
+                <input class="form-control" type="text" value="{{paciente.name}} {{paciente.lastname}}" disabled>
+              </div>
+              <div class="input-group mt-2">
+                <label for="medico_id" class="input-group-text">Médico</label>
+                <select class="form-control" name="medico_id" id="medico_id" required>
+                  {{#each medicos}}
+                    <option value="{{id}}">{{nombre}} ({{especialidad}})</option>
+                  {{/each}}
+                </select>
+              </div>
+              <div class="input-group mt-2">
+                <label for="fecha" class="input-group-text">Fecha</label>
+                <input class="form-control" type="date" name="fecha" id="fecha" required>
+              </div>
+              <div class="input-group mt-2">
+                <label for="hora" class="input-group-text">Hora</label>
+                <input class="form-control" type="time" name="hora" id="hora" min="07:00" max="18:00" required>
+              </div>
+              <div class="form-group mt-4 d-grid gap-2">
+                <button class="btn btn-agendar">📅 Agendar</button>
+                <a href="/paciente/menu" class="btn btn-cancelar">Cancelar</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

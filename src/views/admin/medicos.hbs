@@ -1,0 +1,38 @@
+<main class="mt-5">
+  <div class="container">
+    <div class="col-md-10 mx-auto">
+      <div class="card" style="border:none; border-radius:16px; box-shadow: 0 8px 32px rgba(0,102,179,0.15);">
+        <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0066b3, #0099e6); border-radius: 16px 16px 0 0; padding: 20px 24px;">
+          <h3 class="text-uppercase text-white fw-bold mb-0">👨‍⚕️ Médicos</h3>
+          <a href="/admin/menu" class="btn btn-light fw-bold">Volver</a>
+        </div>
+        <div class="card-body" style="background:white; border-radius: 0 0 16px 16px; padding: 24px;">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Consultorio</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each medicos}}
+              <tr>
+                <td>{{id}}</td>
+                <td>{{nombre}}</td>
+                <td>{{especialidad}}</td>
+                <td>{{consultorio}}</td>
+                <td>
+                  <a href="/admin/medicos/delete/{{id}}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este médico?')">Eliminar</a>
+                </td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,38 @@
+<main class="mt-5">
+  <div class="container">
+    <div class="col-md-10 mx-auto">
+      <div class="card" style="border:none; border-radius:16px; box-shadow: 0 8px 32px rgba(0,102,179,0.15);">
+        <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0066b3, #0099e6); border-radius: 16px 16px 0 0; padding: 20px 24px;">
+          <h3 class="text-uppercase text-white fw-bold mb-0">📋 Citas de hoy — {{hoy}}</h3>
+          <a href="/medico/menu" class="btn btn-light fw-bold">Volver</a>
+        </div>
+        <div class="card-body" style="background:white; border-radius: 0 0 16px 16px; padding: 24px;">
+          {{#if citas.length}}
+          <table class="table table-striped">
+            <thead style="background: #e8f4fd;">
+              <tr>
+                <th>#</th>
+                <th>Paciente</th>
+                <th>Especialidad</th>
+                <th>Hora</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each citas}}
+              <tr>
+                <td>{{id}}</td>
+                <td>{{paciente}} {{apellido}}</td>
+                <td>{{especialidad}}</td>
+                <td>{{hora}}</td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+          {{else}}
+          <p class="text-center text-muted mt-3">No tienes citas programadas para hoy.</p>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

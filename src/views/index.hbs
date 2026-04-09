@@ -1,0 +1,81 @@
+<style>
+  body {
+    background: linear-gradient(135deg, #e8f4fd, #c3dff7);
+    min-height: 100vh;
+  }
+  .card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 102, 179, 0.15);
+    max-width: 480px;
+  }
+  .card-header {
+    background: linear-gradient(150deg, #3d5aeb, #7fddac);
+    border-radius: 16px 16px 0 0 !important;
+    padding: 24px;
+  }
+  .card-header h3 {
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .card-body {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 32px;
+  }
+  .card-body p {
+    color: #0066b3;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .btn-iniciar {  
+    background: #274c68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 32px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-iniciar:hover {
+    background: linear-gradient(135deg, #004f8a, #007bbf);
+    color: white;
+    transform: translateY(-2px);
+  }
+  .btn-crear {
+    background: white;
+    color: #0066b3;
+    border: 2px solid #0066b3;
+    border-radius: 8px;
+    padding: 10px 32px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-crear:hover {
+    background: #0066b3;
+    color: white;
+    transform: translateY(-2px);
+  }
+</style>
+
+<main class="mt-5">
+  <div class="container">
+    <div class="card mx-auto">
+      <div class="card-header text-center">
+        <img class="mx-auto rounded-circle mb-3" 
+          src="https://img.freepik.com/vector-gratis/cruz-medica-vector-diseno-logotipo-hospital_53876-136743.jpg" 
+          alt="logo" 
+          style="width:120px; height:120px; display:block; border: 4px solid rgb(192, 244, 177);">
+        <h3 class="text-uppercase">SISTEMA DE GESTIÓN DE CITAS</h3>
+      </div>
+      <div class="card-body text-center">
+        <p>BIENVENIDO(a)</p>
+        <div class="d-grid gap-3">
+          <a href="/auth/login" class="btn btn-iniciar">🔐 Iniciar Sesión</a>
+          <a href="/personas/add" class="btn btn-crear">➕ Crear Paciente</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

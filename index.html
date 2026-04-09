@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Gestión de Citas Médicas</title>
+  <style>
+    .seccion { display: none; }
+    .formulario { margin: 20px; }
+  </style>
+</head>
+<body>
+  <!-- Menú principal -->
+  <div id="menu" class="seccion" style="display:block;">
+    <h2>Bienvenido al Sistema de Gestión de Citas Médicas</h2>
+    <button onclick="mostrarSeccion('login')">Iniciar Sesión</button>
+    <button onclick="mostrarSeccion('registroPaciente')">Registrarse como Paciente</button>
+    <button onclick="mostrarSeccion('registroMedico')">Registrarse como Médico</button>
+  </div>
+
+  <!-- Login -->
+  <div id="login" class="seccion">
+    <h3>Iniciar Sesión</h3>
+    <form onsubmit="iniciarSesion(event)">
+      <label>Usuario:</label><br>
+      <input type="text" id="usuario" required><br><br>
+      <label>Contraseña:</label><br>
+      <input type="password" id="contrasena" required><br><br>
+      <button type="submit">INICIAR SESIÓN</button>
+    </form>
+    <p>¿No tienes cuenta?</p>
+    <button onclick="mostrarSeccion('registroPaciente')">Registrarse como Paciente</button>
+    <button onclick="mostrarSeccion('registroMedico')">Registrarse como Médico</button>
+    <br><br>
+    <button onclick="mostrarSeccion('menu')">Volver al menú principal</button>
+  </div>
+
+  <!-- Registro Paciente -->
+  <div id="registroPaciente" class="seccion">
+    <h3>Registro de Paciente</h3>
+    <form onsubmit="registrarPaciente(event)">
+      <label>Usuario:</label><br>
+      <input type="text" id="usuarioPaciente" required><br><br>
+      <label>Contraseña:</label><br>
+      <input type="password" id="contrasenaPaciente" required><br><br>
+      <label>Nombre completo:</label><br>
+      <input type="text" id="nombrePaciente" required><br><br>
+      <label>Identificación:</label><br>
+      <input type="text" id="identificacionPaciente" required><br><br>
+      <label>Fecha de nacimiento:</label><br>
+      <input type="date" id="fechaNacimientoPaciente" required><br><br>
+      <label>Teléfono:</label><br>
+      <input type="text" id="telefonoPaciente" required><br><br>
+      <button type="submit">Registrar</button>
+    </form>
+    <br>
+    <button onclick="mostrarSeccion('menu')">Volver al menú principal</button>
+  </div>
+
+  <!-- Registro Médico -->
+  <div id="registroMedico" class="seccion">
+    <h3>Registro de Médico</h3>
+    <form onsubmit="registrarMedico(event)">
+      <label>Usuario:</label><br>
+      <input type="text" id="usuarioMedico" required><br><br>
+      <label>Contraseña:</label><br>
+      <input type="password" id="contrasenaMedico" required><br><br>
+      <label>Nombre completo:</label><br>
+      <input type="text" id="nombreMedico" required><br><br>
+      <label>Identificación:</label><br>
+      <input type="text" id="identificacionMedico" required><br><br>
+      <label>Especialidad:</label><br>
+      <input type="text" id="especialidadMedico" required><br><br>
+      <label>Tarjeta:<label><br>
+      <input type="text" id="tarjeta" required><br><br>
+      <label>Teléfono:</label><br>
+      <input type="text" id="telefonoMedico" required><br><br>
+      <button type="submit">Registrar</button>
+    </form>
+    <br>
+    <button onclick="mostrarSeccion('menu')">Volver al menú principal</button>
+  </div>
+
+  <!-- Menú Paciente -->
+  <div id="menuPaciente" class="seccion">
+    <h3>Menú Paciente</h3>
+    <button onclick="verEspecialidades()">Ver especialidades</button><br><br>
+    <button onclick="verMedicosDisponibles()">Ver médicos disponibles</button><br><br>
+    <button onclick="mostrarSeccion('agendarCitaPaciente')">Agendar cita</button><br><br>
+    <button onclick="verMisCitas()">Ver mis citas</button><br><br>
+    <button onclick="cancelarCitaPaciente()">Cancelar cita</button><br><br>
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+  </div>
+
+  <!-- Agendar Cita Paciente -->
+  <div id="agendarCitaPaciente" class="seccion">
+    <h3>Agendar Cita</h3>
+    <form onsubmit="agendarCitaPaciente(event)">
+      <label>Especialidad:</label><br>
+      <select id="especialidadSelect" required></select><br><br>
+      <label>Médico:</label><br>
+      <select id="medicoSelect" required></select><br><br>
+      <label>Fecha:</label><br>
+      <input type="date" id="fechaCita" required><br><br>
+      <label>Hora:</label><br>
+      <input type="time" id="horaCita" required><br><br>
+      <button type="submit">Agendar</button>
+    </form>
+    <br>
+    <button onclick="mostrarSeccion('menuPaciente')">Volver al menú paciente</button>
+  </div>
+
+  <!-- Menú Médico -->
+  <div id="menuMedico" class="seccion">
+    <h3>Menú Médico</h3>
+    <button onclick="verCitasMedico()">Ver mis citas</button><br><br>
+    <button onclick="atenderCita()">Atender cita</button><br><br>
+
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+  </div>
+
+  <!-- Menú Administrador -->
+  <div id="menuAdmin" class="seccion">
+    <h3>Menú Administrador</h3>
+    <button onclick="verUsuarios()">Ver usuarios registrados</button><br><br>
+    <button onclick="verCitasGlobal()">Ver todas las citas</button><br><br>
+    <button onclick="cancelarCitaAdmin()">Cancelar cita (por ID)</button><br><br>
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+  </div>
+
+  <!-- Script externo -->
+  <script src="script.js"></script>
+</body>
+</html>

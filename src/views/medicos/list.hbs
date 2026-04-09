@@ -1,0 +1,38 @@
+<div class="container p-4">
+  <div class="row">
+    <div class="col-md-10 mx-auto">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h3 class="text-uppercase mb-0">Lista de Médicos</h3>
+          <a href="/medicos/add" class="btn btn-success">+ Agregar Médico</a>
+        </div>
+        <div class="card-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Consultorio</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each medicos}}
+              <tr>
+                <td>{{id}}</td>
+                <td>{{nombre}}</td>
+                <td>{{especialidad}}</td>
+                <td>{{consultorio}}</td>
+                <td>
+                  <a href="/medicos/delete/{{id}}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este médico?')">Eliminar</a>
+                </td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

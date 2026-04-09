@@ -1,0 +1,42 @@
+<div class="container p-4">
+  <div class="row">
+    <div class="col-md-10 mx-auto">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h3 class="text-uppercase mb-0">Lista de Citas</h3>
+          <a href="/citas/add" class="btn btn-primary">+ Agendar Cita</a>
+        </div>
+        <div class="card-body">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Especialidad</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each citas}}
+              <tr>
+                <td>{{id}}</td>
+                <td>{{paciente}}</td>
+                <td>{{medico}}</td>
+                <td>{{especialidad}}</td>
+                <td>{{fecha}}</td>
+                <td>{{hora}}</td>
+                <td>
+                  <a href="/citas/delete/{{id}}" class="btn btn-danger btn-sm" onclick="return confirm('¿Cancelar esta cita?')">Cancelar</a>
+                </td>
+              </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

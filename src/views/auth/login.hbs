@@ -1,0 +1,97 @@
+<style>
+  body {
+    background: linear-gradient(135deg, #e8f4fd, #c3dff7);
+    min-height: 100vh;
+  }
+  .card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 102, 179, 0.15);
+  }
+  .card-header {
+    background: linear-gradient(135deg, #0066b3, #0099e6);
+    border-radius: 16px 16px 0 0 !important;
+    padding: 24px;
+  }
+  .card-header h3 {
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .card-body {
+    background: white;
+    border-radius: 0 0 16px 16px;
+    padding: 32px;
+  }
+  .input-group-text {
+    background: #0066b3;
+    color: white;
+    border: none;
+    font-weight: 600;
+  }
+  .form-control {
+    border: 1.5px solid #c3dff7;
+  }
+  .form-control:focus {
+    border-color: #0099e6;
+    box-shadow: 0 0 0 3px rgba(0, 153, 230, 0.15);
+  }
+  .btn-ingresar {
+    background: linear-gradient(135deg, #0066b3, #0099e6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-ingresar:hover {
+    background: linear-gradient(135deg, #004f8a, #007bbf);
+    color: white;
+    transform: translateY(-2px);
+  }
+  .link-registro {
+    color: #0066b3;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .link-registro:hover {
+    color: #0099e6;
+    text-decoration: underline;
+  }
+</style>
+
+<main class="mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mx-auto">
+        <div class="card">
+          <div class="card-header text-center">
+            <h3 class="text-uppercase">Iniciar Sesión</h3>
+          </div>
+          <div class="card-body">
+            {{#if error}}
+              <div class="alert alert-danger">{{error}}</div>
+            {{/if}}
+            <form action="/auth/login" method="POST">
+              <div class="input-group mt-2">
+                <label for="email" class="input-group-text">Email</label>
+                <input class="form-control" type="email" name="email" id="email" placeholder="correo@ejemplo.com" required>
+              </div>
+              <div class="input-group mt-2">
+                <label for="password" class="input-group-text">Contraseña</label>
+                <input class="form-control" type="password" name="password" id="password" placeholder="••••••••" required>
+              </div>
+              <div class="form-group mt-4 d-grid gap-2">
+                <button class="btn btn-ingresar">Ingresar</button>
+              </div>
+            </form>
+            <div class="text-center mt-3">
+              <a href="/auth/register" class="link-registro">¿No tienes cuenta? Regístrate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
