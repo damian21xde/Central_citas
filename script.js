@@ -210,7 +210,6 @@ function agendarCitaPaciente(event) {
 }
 
 // Menú Administrador
-
 // Ver todos los usuarios registrados
 function verUsuarios() {
   let listaPacientes = pacientes.map(p => `Paciente: ${p.usuario} - ${p.nombre || ""}`).join("\n");
@@ -233,7 +232,7 @@ function verCitasGlobal() {
   }
 }
 
-// Cancelar cita por ID (administrador)
+// Cancelar cita por ID (administrador)  FALTA POR MOSTRAR EN INTERFAZ
 function cancelarCitaAdmin() {
   if (citasGlobal.length === 0) {
     alert("No hay citas para cancelar.");
